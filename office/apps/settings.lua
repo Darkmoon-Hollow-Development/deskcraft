@@ -1,0 +1,136 @@
+-- Settings: your password, plus desk name and staff accounts for admins.
+
+local ui = require("lib.ui")
+local auth = require("lib.auth")
+local mail = require("lib.mail")
+
+local function askNewPassword()
+  local p1 = ui.prompt("New password:", { mask = "*" })
+  if not p1 then return nil end
+  local p2 = ui.prompt("Repeat it:", { mask = "*" })
+  if p1 ~= p2 then
+    ui.message("Password", "Those didn't match. Nothing changed.", ui.theme.err)
+    return nil
+  end
+  return p1
+end
+
+local function changePassword(ctx)
+  ui.clear("Change password")
+  local old = ui.prompt("Current password:", { mask = "*" })
+  if not old or not auth.check(ctx.user, old) then
+    ui.message("Password", "That isn't your current password.", ui.theme.err)
+    return
+  end
+  local new = askNewPassword()
+  if new then
+    auth.setPassword(ctx.user, new)
+    ui.message("Password", "Password changed.", ui.theme.ok)
+  end
+end
+
+local function renameDesk(ctx)
+  ui.clear("Desk name")
+  print("Other desks send mail to user@" .. mail.desk())
+  print("")
+  local name = ui.prompt("New desk name:", { default = mail.desk() })
+  if name and name ~= mail.desk() then
+    os.setComputerLabel(name)
+    mail.init(ctx.cfg)
+    ui.message("Desk name", "This desk is now '" .. name .. "'. Restart it so the network picks up the change.")
+  end
+end
+
+local function manageUser(ctx, name)
+  while true do
+    local isAdmin = auth.isAdmin(name)
+    local choice = ui.menu("Staff - " .. name, {
+      "Reset password",
+      isAdmin and "Remove admin rights" or "Make admin",
+      "Delete account",
+    }, { subtitle = isAdmin and "Admin" or "Staff" })
+    if not choice then return end
+    if choice == 1 then
+      ui.clear("Reset password for " .. name)
+      local new = askNewPassword()
+      if new then
+        auth.setPassword(name, new)
+        ui.message("Staff", "Password reset for " .. name .. ".", ui.theme.ok)
+      end
+    elseif choice == 2 then
+      if isAdmin and auth.adminCount() <= 1 then
+        ui.message("Staff", "There has to be at least one admin.", ui.theme.err)
+      else
+        auth.setAdmin(name, not isAdmin)
+      end
+    elseif choice == 3 then
+      if name == ctx.user then
+        ui.message("Staff", "You can't delete the account you're logged in with.", ui.theme.err)
+      elseif isAdmin and auth.adminCount() <= 1 then
+        ui.message("Staff", "There has to be at least one admin.", ui.theme.err)
+      else
+        ui.clear("Delete account")
+        if ui.confirm("Delete " .. name .. "? Their notes and mail stay on disk.") then
+          auth.remove(name)
+          return
+        end
+      end
+    end
+  end
+end
+
+local function staff(ctx)
+  while true do
+    local names = auth.names()
+    local items = { { label = "+ Add staff account" } }
+    for _, n in ipairs(names) do
+      items[#items + 1] = { label = n, hint = auth.isAdmin(n) and "admin" or "staff" }
+    end
+    local choice = ui.menu("Staff accounts", items)
+    if not choice then return end
+    if choice == 1 then
+      ui.clear("Add staff account")
+      local name = ui.prompt("Username:")
+      if name then
+        local pass = askNewPassword()
+        if pass then
+          local admin = ui.confirm("Give " .. name .. " admin rights?")
+          local ok, err = auth.create(name, pass, admin)
+          ui.message("Staff", ok and ("Created " .. name .. ".") or err, ok and ui.theme.ok or ui.theme.err)
+        end
+      end
+    else
+      manageUser(ctx, names[choice - 1])
+    end
+  end
+end
+
+local function about(ctx)
+  local text = table.concat({
+    "OfficeOS for CC: Tweaked",
+    "",
+    "Desk: " .. mail.desk() .. "  (computer #" .. os.getComputerID() .. ")",
+    "Network: " .. (mail.isOnline() and "online" or "offline - attach a modem for mail"),
+    "Printer: " .. (peripheral.find("printer") and "attached" or "none"),
+    "Free space: " .. math.floor(fs.getFreeSpace("/") / 1024) .. " KB",
+    "Running on: " .. (_HOST or "unknown"),
+  }, "\n")
+  ui.viewText("About this desk", text)
+end
+
+return function(ctx)
+  while true do
+    local items = { "Change my password", "About this desk" }
+    if ctx.admin then
+      items[#items + 1] = "Desk name"
+      items[#items + 1] = "Staff accounts"
+    end
+    local choice = ui.menu("Settings", items)
+    if not choice then return end
+    if choice == 1 then changePassword(ctx)
+    elseif choice == 2 then about(ctx)
+    elseif choice == 3 then renameDesk(ctx)
+    elseif choice == 4 then staff(ctx)
+    end
+  end
+end

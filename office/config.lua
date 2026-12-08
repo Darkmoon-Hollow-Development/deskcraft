@@ -1,0 +1,21 @@
+-- OfficeOS settings. Edit these, then reboot the computer.
+return {
+  -- Company / office name shown on the login screen.
+  company = "Darkmoon Office",
+
+  -- Block Ctrl+T so people can't break out of the login screen.
+  -- Admins can still choose "Exit to shell" from the desktop.
+  blockTerminate = true,
+
+  -- Wrong passwords allowed before a short lockout, and its length in seconds.
+  maxAttempts = 3,
+  lockoutSeconds = 15,
+
+  -- Lock the screen after this many seconds without input (0 = never).
+  -- Anything unsaved in an open editor is lost when it locks.
+  idleLock = 300,
+
+  -- rednet protocol used for desk-to-desk mail. Every office PC that should
+  -- talk to each other must use the same value.
+  mailProtocol = "officeos_mail",
+}
