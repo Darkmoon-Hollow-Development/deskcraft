@@ -48,12 +48,14 @@ The computer asks for a **desk name** (e.g. `Reception`, `LSPD-Front`) and creat
 
 ### Monitors
 
-Put a monitor (one block or a multi-block wall) next to the computer, or connect it with a wired modem. OfficeOS finds it on boot, and also when it's plugged in later.
+Put a monitor (one block or a multi-block wall) next to the computer, or connect it with a wired modem. DeskCraft finds it on boot, and also when it's plugged in later.
 
-- **Mirror** (default): the same desktop shows on the computer and the monitor. Good for a front desk where the person on duty uses the computer and visitors watch the wall.
-- **Monitor only**: the desktop moves to the monitor. Tap or click on the monitor to choose things; typing (logins, notes, mail) still happens at the computer's keyboard.
+Each monitor shows the **full PC screen**: the whole desktop, scaled as big as the monitor allows and centred with a grey frame around it, so it looks like a big computer screen. Attach several monitors and they all show it. Tap an advanced monitor to pick things.
 
-Text size is picked automatically to fill the monitor. Change the mode or size in `office/config.lua` under `display`.
+- **Mirror** (default): the computer's own screen shows the desktop too. Good for a front desk where staff use the computer and visitors watch the wall.
+- **Monitor only**: the desktop is shown only on the monitor(s). Typing (logins, notes, mail) still happens at the computer's keyboard.
+
+For the full view the monitor needs to fit 51×19 characters; a wall of 2×2 blocks or bigger does. Smaller monitors use their whole area at the smallest text size. Change the mode, which monitors are used, or the text size in `office/config.lua` under `display`.
 
 ## Configuration
 
@@ -66,8 +68,8 @@ Edit `office/config.lua` and restart the computer:
 | `maxAttempts` / `lockoutSeconds` | `3` / `15` | Wrong-password lockout. |
 | `idleLock` | `300` | Locks the screen after this many idle seconds (`0` turns it off). |
 | `mailProtocol` | `"officeos_mail"` | The rednet protocol. Desks only talk to desks that use the same value. |
-| `display.monitor` | `"auto"` | Which monitor to use: `"auto"`, a side/name like `"top"`, or `false`. |
-| `display.mode` | `"mirror"` | `"mirror"` or `"monitor"` (monitor only). |
+| `display.monitor` | `"auto"` | Which monitors to use: `"auto"` (all), a name like `"top"`, a list of names, or `false`. |
+| `display.mode` | `"mirror"` | `"mirror"` (computer + monitors) or `"monitor"` (monitors only). |
 | `display.textScale` | `"auto"` | Text size on the monitor, `0.5` to `5`. |
 | `update.auto` | `true` | Check for and install updates when the desk starts. |
 | `update.url` | this repo | Where updates download from. |

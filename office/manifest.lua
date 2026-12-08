@@ -2,7 +2,7 @@
 -- desks know to update. Every file the installer/updater downloads is listed.
 -- Author: Darkmoon Hollow Development
 return {
-  version = "1.1.0",
+  version = "1.2.0",
   files = {
     "startup.lua",
     "office/os.lua",

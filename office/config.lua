@@ -20,15 +20,16 @@ return {
   -- talk to each other must use the same value.
   mailProtocol = "officeos_mail",
 
-  -- Monitor support.
+  -- Monitor support. Each monitor shows the full PC screen, scaled as big as
+  -- it fits and centred with a frame around it.
   display = {
-    -- "auto" uses the first monitor it finds, or name one, e.g. "top" or
-    -- "monitor_0". Set to false to never use a monitor.
+    -- "auto" uses every attached monitor. Or name one ("top", "monitor_0"),
+    -- or list several: { "monitor_0", "monitor_1" }. false = no monitors.
     monitor = "auto",
 
-    -- "mirror":  the same desktop on the computer and the monitor.
-    -- "monitor": the desktop on the monitor only (type on the computer,
-    --            tap or click on the monitor).
+    -- "mirror":  the desktop shows on the computer and the monitor(s).
+    -- "monitor": the desktop shows on the monitor(s) only (type on the
+    --            computer, tap or click on the monitor).
     mode = "mirror",
 
     -- "auto" picks the biggest text that fits, or set a number 0.5 - 5.
