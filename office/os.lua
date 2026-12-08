@@ -5,6 +5,11 @@ local base = "/" .. fs.getDir(shell.getRunningProgram())
 package.path = base .. "/?.lua;" .. package.path
 
 local cfg = dofile(base .. "/config.lua")
+
+-- Set up the monitor first so the UI starts on the right screen.
+local display = require("lib.display")
+display.setup(cfg.display)
+
 local ui = require("lib.ui")
 local auth = require("lib.auth")
 local mail = require("lib.mail")
@@ -203,9 +208,10 @@ local function main()
   end
 end
 
-local ok, err = pcall(parallel.waitForAny, main, mail.service)
+local ok, err = pcall(parallel.waitForAny, main, mail.service, display.service)
 
 os.pullEvent = originalPullEvent
+display.shutdown()
 term.setBackgroundColor(colors.black)
 term.setTextColor(colors.white)
 term.clear()

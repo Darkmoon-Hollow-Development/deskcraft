@@ -18,6 +18,7 @@ local FILES = {
   "office/lib/auth.lua",
   "office/lib/mail.lua",
   "office/lib/printer.lua",
+  "office/lib/display.lua",
   "office/apps/mail.lua",
   "office/apps/notes.lua",
   "office/apps/files.lua",

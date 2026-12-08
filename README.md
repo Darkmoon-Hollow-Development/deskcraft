@@ -42,6 +42,16 @@ The computer asks for a **desk name** (e.g. `Reception`, `LSPD-Front`) and creat
 | Wired or wireless modem | Turns on mail between desks. Any side works. |
 | Printer | Turns on printing. It needs paper and black dye. |
 | Speaker | Plays a chime when new mail arrives. |
+| Monitor | Shows the desktop on a big screen. Advanced monitors are touch screens: tap to pick. |
+
+### Monitors
+
+Put a monitor (one block or a multi-block wall) next to the computer, or connect it with a wired modem. OfficeOS finds it on boot, and also when it's plugged in later.
+
+- **Mirror** (default): the same desktop shows on the computer and the monitor. Good for a front desk where the person on duty uses the computer and visitors watch the wall.
+- **Monitor only**: the desktop moves to the monitor. Tap or click on the monitor to choose things; typing (logins, notes, mail) still happens at the computer's keyboard.
+
+Text size is picked automatically to fill the monitor. Change the mode or size in `office/config.lua` under `display`.
 
 ## Configuration
 
@@ -54,6 +64,9 @@ Edit `office/config.lua` and restart the computer:
 | `maxAttempts` / `lockoutSeconds` | `3` / `15` | Wrong-password lockout. |
 | `idleLock` | `300` | Locks the screen after this many idle seconds (`0` turns it off). |
 | `mailProtocol` | `"officeos_mail"` | The rednet protocol. Desks only talk to desks that use the same value. |
+| `display.monitor` | `"auto"` | Which monitor to use: `"auto"`, a side/name like `"top"`, or `false`. |
+| `display.mode` | `"mirror"` | `"mirror"` or `"monitor"` (monitor only). |
+| `display.textScale` | `"auto"` | Text size on the monitor, `0.5` to `5`. |
 
 ## Controls
 
@@ -69,7 +82,7 @@ install.lua            downloads/updates from GitHub
 office/
   os.lua               login, desktop, sessions, background services
   config.lua           your settings
-  lib/                 ui, auth, sha256, mail, printer, storage helpers
+  lib/                 ui, auth, sha256, mail, printer, display, storage helpers
   apps/                mail, notes, files, calc, clock, settings
   data/                created at runtime: users, mail, notes, docs
 ```

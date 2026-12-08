@@ -112,6 +112,7 @@ local function about(ctx)
     "Desk: " .. mail.desk() .. "  (computer #" .. os.getComputerID() .. ")",
     "Network: " .. (mail.isOnline() and "online" or "offline - attach a modem for mail"),
     "Printer: " .. (peripheral.find("printer") and "attached" or "none"),
+    "Monitor: " .. (require("lib.display").monitor() or "none"),
     "Free space: " .. math.floor(fs.getFreeSpace("/") / 1024) .. " KB",
     "Running on: " .. (_HOST or "unknown"),
   }, "\n")

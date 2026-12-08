@@ -18,4 +18,19 @@ return {
   -- rednet protocol used for desk-to-desk mail. Every office PC that should
   -- talk to each other must use the same value.
   mailProtocol = "officeos_mail",
+
+  -- Monitor support.
+  display = {
+    -- "auto" uses the first monitor it finds, or name one, e.g. "top" or
+    -- "monitor_0". Set to false to never use a monitor.
+    monitor = "auto",
+
+    -- "mirror":  the same desktop on the computer and the monitor.
+    -- "monitor": the desktop on the monitor only (type on the computer,
+    --            tap or click on the monitor).
+    mode = "mirror",
+
+    -- "auto" picks the biggest text that fits, or set a number 0.5 - 5.
+    textScale = "auto",
+  },
 }

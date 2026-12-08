@@ -3,26 +3,29 @@
 
 local ui = {}
 
-local isColor = term.isColor()
-
-local function c(colour, fallback)
-  if isColor then return colour end
-  return fallback or colors.white
-end
-
-ui.theme = {
-  bg        = colors.black,
-  fg        = colors.white,
-  header    = c(colors.blue, colors.gray),
-  headerFg  = colors.white,
-  accent    = c(colors.cyan, colors.white),
-  sel       = c(colors.lightBlue, colors.white),
-  selFg     = colors.black,
-  muted     = c(colors.lightGray, colors.lightGray),
-  err       = c(colors.red, colors.white),
-  ok        = c(colors.lime, colors.white),
-}
+ui.theme = {}
 local T = ui.theme
+
+-- (Re)builds the colour theme for whatever screen is current. Called again
+-- when a monitor is plugged in or removed.
+function ui.refreshTheme()
+  local isColor = term.isColor()
+  local function c(colour, fallback)
+    if isColor then return colour end
+    return fallback or colors.white
+  end
+  T.bg       = colors.black
+  T.fg       = colors.white
+  T.header   = c(colors.blue, colors.gray)
+  T.headerFg = colors.white
+  T.accent   = c(colors.cyan, colors.white)
+  T.sel      = c(colors.lightBlue, colors.white)
+  T.selFg    = colors.black
+  T.muted    = colors.lightGray
+  T.err      = c(colors.red, colors.white)
+  T.ok       = c(colors.lime, colors.white)
+end
+ui.refreshTheme()
 
 -- Shared state the header reads (set by os.lua / services).
 ui.state = { user = nil, unread = 0, desk = nil }
@@ -70,6 +73,7 @@ function ui.drawFooter(text)
 end
 
 function ui.clear(title, footer)
+  ui.refreshTheme()
   term.setBackgroundColor(T.bg)
   term.setTextColor(T.fg)
   term.clear()
