@@ -1,5 +1,6 @@
 -- OfficeOS UI helpers: header bar, menus, prompts, dialogs.
 -- Works on basic (greyscale) and advanced (colour) computers.
+-- Author: Darkmoon Hollow Development
 
 local ui = {}
 

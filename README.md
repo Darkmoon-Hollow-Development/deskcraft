@@ -1,5 +1,7 @@
 # DeskCraft (OfficeOS) — an office PC for CC: Tweaked
 
+Author: Darkmoon Hollow Development
+
 A small desktop for in-game office computers: staff logins, notes, desk-to-desk mail, printing, a file browser, a calculator and a clock. It runs on basic (greyscale) and advanced (colour) computers.
 
 ## Features
@@ -24,7 +26,7 @@ A small desktop for in-game office computers: staff logins, notes, desk-to-desk 
    wget run https://raw.githubusercontent.com/Darkmoon-Hollow-Development/deskcraft/main/install.lua
    ```
 
-   The server needs HTTP enabled in the CC: Tweaked config. Running the installer again updates OfficeOS and keeps your `office/config.lua`.
+   The server needs HTTP enabled in the CC: Tweaked config. Running the installer again reinstalls the latest version and keeps your `office/config.lua`.
 
 ### By hand (singleplayer / server files)
 
@@ -67,6 +69,8 @@ Edit `office/config.lua` and restart the computer:
 | `display.monitor` | `"auto"` | Which monitor to use: `"auto"`, a side/name like `"top"`, or `false`. |
 | `display.mode` | `"mirror"` | `"mirror"` or `"monitor"` (monitor only). |
 | `display.textScale` | `"auto"` | Text size on the monitor, `0.5` to `5`. |
+| `update.auto` | `true` | Check for and install updates when the desk starts. |
+| `update.url` | this repo | Where updates download from. |
 
 ## Controls
 
@@ -78,14 +82,23 @@ Edit `office/config.lua` and restart the computer:
 
 ```
 startup.lua            boots OfficeOS
-install.lua            downloads/updates from GitHub
+install.lua            first-time install from GitHub
 office/
+  manifest.lua         version number and file list (bump to release)
   os.lua               login, desktop, sessions, background services
   config.lua           your settings
-  lib/                 ui, auth, sha256, mail, printer, display, storage helpers
+  lib/                 ui, auth, sha256, mail, printer, display, updater, storage
   apps/                mail, notes, files, calc, clock, settings
   data/                created at runtime: users, mail, notes, docs
 ```
+
+## Updates
+
+Every desk checks GitHub when it starts. If there's a newer version it downloads every file first, swaps them in, and restarts. If any download fails, nothing changes. Users, mail, notes and `office/config.lua` are never touched. Admins can also update from **Settings → Updates**.
+
+**Releasing an update:** push your changes, then raise `version` in `office/manifest.lua` (e.g. `1.1.0` → `1.2.0`). Desks only update when that number goes up. New files must be added to the `files` list there too. GitHub can take a few minutes to serve the new version.
+
+Turn auto update off, or point it at a fork, under `update` in `office/config.lua`.
 
 ## Recovery
 

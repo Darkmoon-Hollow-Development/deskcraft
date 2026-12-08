@@ -1,4 +1,5 @@
 -- Files: browse documents. Staff see their own folder, admins see the whole drive.
+-- Author: Darkmoon Hollow Development
 
 local ui = require("lib.ui")
 local store = require("lib.store")

@@ -1,4 +1,5 @@
 -- User accounts: salted SHA-256 password hashes stored on the computer.
+-- Author: Darkmoon Hollow Development
 
 local sha256 = require("lib.sha256")
 local store = require("lib.store")

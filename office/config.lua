@@ -1,4 +1,5 @@
 -- OfficeOS settings. Edit these, then reboot the computer.
+-- Author: Darkmoon Hollow Development
 return {
   -- Company / office name shown on the login screen.
   company = "Darkmoon Office",
@@ -32,5 +33,15 @@ return {
 
     -- "auto" picks the biggest text that fits, or set a number 0.5 - 5.
     textScale = "auto",
+  },
+
+  -- Updates from GitHub.
+  update = {
+    -- Check for a new version every time the desk starts, and install it.
+    -- Admins can also update from Settings -> Updates.
+    auto = true,
+
+    -- Where to download from. Point this at a fork to use your own version.
+    url = "https://raw.githubusercontent.com/Darkmoon-Hollow-Development/deskcraft/main/",
   },
 }

@@ -4,6 +4,7 @@
 --
 -- Load and call display.setup() BEFORE requiring lib.ui, so the UI picks the
 -- right colours for the screen it ends up on.
+-- Author: Darkmoon Hollow Development
 
 local display = {}
 

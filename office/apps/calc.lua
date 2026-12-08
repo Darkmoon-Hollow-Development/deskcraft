@@ -1,4 +1,5 @@
 -- Calculator: type an expression, get an answer. "ans" holds the last result.
+-- Author: Darkmoon Hollow Development
 
 local ui = require("lib.ui")
 

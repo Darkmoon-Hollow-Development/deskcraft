@@ -1,4 +1,5 @@
 -- Mail: read your inbox, write to other desks, see who is on the network.
+-- Author: Darkmoon Hollow Development
 
 local ui = require("lib.ui")
 local mail = require("lib.mail")

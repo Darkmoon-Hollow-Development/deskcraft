@@ -1,5 +1,6 @@
 -- Pure-Lua SHA-256 using CC: Tweaked's bit32 library.
 -- sha256.hex(str) -> 64-char lowercase hex digest
+-- Author: Darkmoon Hollow Development
 
 local band, bor, bxor, bnot = bit32.band, bit32.bor, bit32.bxor, bit32.bnot
 local rrotate, rshift = bit32.rrotate, bit32.rshift

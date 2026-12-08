@@ -1,5 +1,6 @@
 -- OfficeOS: a desktop for office computers in CC: Tweaked.
 -- Started by /startup.lua. Run it by hand with:  /office/os.lua
+-- Author: Darkmoon Hollow Development
 
 local base = "/" .. fs.getDir(shell.getRunningProgram())
 package.path = base .. "/?.lua;" .. package.path
@@ -13,6 +14,7 @@ display.setup(cfg.display)
 local ui = require("lib.ui")
 local auth = require("lib.auth")
 local mail = require("lib.mail")
+local updater = require("lib.updater")
 
 local apps = {
   mail     = require("apps.mail"),
@@ -195,8 +197,39 @@ end
 -- Main
 ------------------------------------------------------------------------
 
+------------------------------------------------------------------------
+-- Auto update (runs once at boot)
+------------------------------------------------------------------------
+
+local function bootUpdate()
+  if not updater.enabled(cfg) or not http then return end
+  ui.clear("DeskCraft")
+  local _, h = term.getSize()
+  local mid = math.floor(h / 2)
+  ui.center(mid, "Checking for updates...", ui.theme.muted)
+  local remote = updater.check(cfg)
+  local current = updater.currentVersion()
+  if not remote or not updater.isNewer(remote.version, current) then return end
+
+  ui.clear("DeskCraft")
+  ui.center(mid - 1, "Updating " .. current .. " -> " .. remote.version, ui.theme.accent)
+  local ok, err = updater.install(cfg, remote, function(i, total)
+    term.setCursorPos(1, mid + 1); term.clearLine()
+    ui.center(mid + 1, i .. " / " .. total, ui.theme.muted)
+  end)
+  if ok then
+    ui.center(mid + 3, "Done. Restarting...", ui.theme.ok)
+    sleep(1.5)
+    os.reboot()
+  else
+    ui.center(mid + 3, "Update failed: " .. tostring(err), ui.theme.err)
+    sleep(3)
+  end
+end
+
 local function main()
   mail.init(cfg)
+  bootUpdate()
   if not auth.hasUsers() then firstRun() end
   while true do
     local user = loginScreen()

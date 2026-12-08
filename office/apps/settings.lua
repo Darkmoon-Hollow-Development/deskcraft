@@ -3,6 +3,7 @@
 local ui = require("lib.ui")
 local auth = require("lib.auth")
 local mail = require("lib.mail")
+local updater = require("lib.updater")
 
 local function askNewPassword()
   local p1 = ui.prompt("New password:", { mask = "*" })
@@ -105,9 +106,41 @@ local function staff(ctx)
   end
 end
 
+local function updates(ctx)
+  ui.clear("Updates")
+  print("Installed version: " .. updater.currentVersion())
+  print("Auto update on start: " .. (updater.enabled(ctx.cfg) and "on" or "off"))
+  print("")
+  print("Checking GitHub...")
+  local remote, err = updater.check(ctx.cfg)
+  if not remote then
+    ui.message("Updates", "Couldn't check for updates: " .. tostring(err), ui.theme.err)
+    return
+  end
+  if not updater.isNewer(remote.version, updater.currentVersion()) then
+    ui.message("Updates", "You're up to date (" .. remote.version .. ").", ui.theme.ok)
+    return
+  end
+  print("Version " .. remote.version .. " is available.")
+  print("")
+  if not ui.confirm("Install it now? The desk restarts afterwards.") then return end
+  local ok, ierr = updater.install(ctx.cfg, remote, function(i, total, file)
+    local _, y = term.getCursorPos()
+    term.setCursorPos(1, y); term.clearLine()
+    term.write(i .. "/" .. total .. " " .. file)
+  end)
+  if ok then
+    ui.message("Updates", "Updated to " .. remote.version .. ". Restarting.", ui.theme.ok)
+    os.reboot()
+  else
+    ui.message("Updates", "Update failed, nothing was changed: " .. tostring(ierr), ui.theme.err)
+  end
+end
+
 local function about(ctx)
   local text = table.concat({
-    "OfficeOS for CC: Tweaked",
+    "DeskCraft (OfficeOS) " .. updater.currentVersion(),
+    "Author: Darkmoon Hollow Development",
     "",
     "Desk: " .. mail.desk() .. "  (computer #" .. os.getComputerID() .. ")",
     "Network: " .. (mail.isOnline() and "online" or "offline - attach a modem for mail"),
@@ -125,6 +158,7 @@ return function(ctx)
     if ctx.admin then
       items[#items + 1] = "Desk name"
       items[#items + 1] = "Staff accounts"
+      items[#items + 1] = "Updates"
     end
     local choice = ui.menu("Settings", items)
     if not choice then return end
@@ -132,6 +166,7 @@ return function(ctx)
     elseif choice == 2 then about(ctx)
     elseif choice == 3 then renameDesk(ctx)
     elseif choice == 4 then staff(ctx)
+    elseif choice == 5 then updates(ctx)
     end
   end
 end

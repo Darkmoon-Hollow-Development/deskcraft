@@ -1,4 +1,5 @@
 -- Notes: per-user text documents, edited with the built-in editor.
+-- Author: Darkmoon Hollow Development
 
 local ui = require("lib.ui")
 local store = require("lib.store")

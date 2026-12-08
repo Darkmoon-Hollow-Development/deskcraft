@@ -1,4 +1,5 @@
 -- Clock: in-game day and time, plus real-world UTC time.
+-- Author: Darkmoon Hollow Development
 
 local ui = require("lib.ui")
 

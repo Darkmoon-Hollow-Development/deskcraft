@@ -2,6 +2,7 @@
 -- Addresses look like  user@desk  (desk = the computer's label).
 -- Messages are acknowledged by the receiving desk, so the sender knows
 -- whether delivery worked.
+-- Author: Darkmoon Hollow Development
 
 local store = require("lib.store")
 local auth = require("lib.auth")

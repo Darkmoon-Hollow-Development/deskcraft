@@ -1,4 +1,5 @@
 -- Tiny persistence helpers built on textutils.serialize.
+-- Author: Darkmoon Hollow Development
 
 local store = {}
 

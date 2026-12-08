@@ -1,4 +1,5 @@
 -- Prints text across as many pages as it needs on an attached printer.
+-- Author: Darkmoon Hollow Development
 
 local ui = require("lib.ui")
 
