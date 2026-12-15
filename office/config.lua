@@ -4,6 +4,13 @@ return {
   -- Company / office name shown on the login screen.
   company = "Darkmoon Office",
 
+  -- Starting look for new desks. Admins can change it per desk under
+  -- Settings -> Look & feel, which wins over these.
+  -- Themes: classic, darkmoon, forest, ember, ocean, paper
+  theme = "classic",
+  -- Login wallpaper: moon, dots, grid, stripes, plain
+  wallpaper = "moon",
+
   -- Block Ctrl+T so people can't break out of the login screen.
   -- Admins can still choose "Exit to shell" from the desktop.
   blockTerminate = true,
@@ -34,6 +41,16 @@ return {
 
     -- "auto" picks the biggest text that fits, or set a number 0.5 - 5.
     textScale = "auto",
+
+    -- On-screen keyboard for touch monitors. "auto" shows it while a
+    -- monitor is attached; true always shows it; false never does.
+    keyboard = "auto",
+  },
+
+  -- Calendar clock. "real" uses the server's real date and time (good for
+  -- shifts); "game" uses Minecraft days and in-game time.
+  calendar = {
+    clock = "real",
   },
 
   -- Updates from GitHub.

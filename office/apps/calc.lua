@@ -11,7 +11,7 @@ return function()
   local history = {}
   while true do
     term.setTextColor(ui.theme.accent); term.write("= "); term.setTextColor(ui.theme.fg)
-    local expr = read(nil, history)
+    local expr = ui.read({ history = history })
     if expr == "" or expr == "q" then return end
     table.insert(history, expr)
     local fn, err = load("return " .. expr, "calc", "t", env)

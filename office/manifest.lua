@@ -2,7 +2,7 @@
 -- desks know to update. Every file the installer/updater downloads is listed.
 -- Author: Darkmoon Hollow Development
 return {
-  version = "1.2.0",
+  version = "1.3.0",
   files = {
     "startup.lua",
     "office/os.lua",
@@ -16,8 +16,14 @@ return {
     "office/lib/printer.lua",
     "office/lib/display.lua",
     "office/lib/updater.lua",
+    "office/lib/settings.lua",
+    "office/lib/keyboard.lua",
+    "office/lib/announce.lua",
+    "office/lib/calendar.lua",
     "office/apps/mail.lua",
     "office/apps/notes.lua",
+    "office/apps/calendar.lua",
+    "office/apps/announcements.lua",
     "office/apps/files.lua",
     "office/apps/calc.lua",
     "office/apps/clock.lua",

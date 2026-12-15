@@ -36,6 +36,7 @@ end
 local function stamp()
   return "Day " .. os.day() .. ", " .. textutils.formatTime(os.time(), true)
 end
+mail.stamp = stamp
 
 local function deliverLocal(msg)
   if not auth.exists(msg.to) then
@@ -105,6 +106,14 @@ function mail.send(fromUser, to, subject, body)
   return false, "Desk '" .. desk .. "' didn't answer. Is it switched on?"
 end
 
+-- Broadcast a message table to every desk (no reply expected).
+-- Returns ok, errorMessage.
+function mail.broadcast(msg)
+  if not online then return false, "No modem attached, so this desk is offline." end
+  rednet.broadcast(msg, PROTO)
+  return true
+end
+
 -- Ask every desk on the network who is there. Returns { {desk=, users={}} }
 function mail.directory()
   local results = {
@@ -138,6 +147,8 @@ function mail.service()
           body = tostring(msg.body or ""), sent = tostring(msg.sent or stamp()),
         })
         rednet.send(from, { type = "ack", nonce = msg.nonce, ok = ok, err = err }, PROTO)
+      elseif msg.type == "announce" then
+        require("lib.announce").receive(msg)
       elseif msg.type == "who" then
         rednet.send(from, { type = "here", desk = mail.desk(), users = auth.names() }, PROTO)
       end

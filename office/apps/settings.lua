@@ -5,6 +5,8 @@ local auth = require("lib.auth")
 local mail = require("lib.mail")
 local updater = require("lib.updater")
 
+local ctxCompany
+
 local function askNewPassword()
   local p1 = ui.prompt("New password:", { mask = "*" })
   if not p1 then return nil end
@@ -152,21 +154,68 @@ local function about(ctx)
   ui.viewText("About this desk", text)
 end
 
-return function(ctx)
+local function lookAndFeel()
+  local settings = require("lib.settings")
   while true do
-    local items = { "Change my password", "About this desk" }
+    local th = ui.findTheme(ui.themeId)
+    local wpName = ui.wallpaperId
+    for _, wp in ipairs(ui.wallpapers) do if wp.id == ui.wallpaperId then wpName = wp.name end end
+    local choice = ui.menu("Look & feel", {
+      { label = "Colour theme", hint = th.name },
+      { label = "Login wallpaper", hint = wpName },
+      { label = "Preview login screen" },
+    }, { subtitle = "Applies to everyone on this desk." })
+    if not choice then return end
+    if choice == 1 then
+      local items = {}
+      for i, t in ipairs(ui.themes) do
+        items[i] = { label = t.name, hint = t.id == ui.themeId and "current" or nil }
+      end
+      local pick = ui.menu("Colour theme", items)
+      if pick then
+        ui.setTheme(ui.themes[pick].id)
+        settings.set("theme", ui.themes[pick].id)
+      end
+    elseif choice == 2 then
+      local items = {}
+      for i, wp in ipairs(ui.wallpapers) do
+        items[i] = { label = wp.name, hint = wp.id == ui.wallpaperId and "current" or nil }
+      end
+      local pick = ui.menu("Login wallpaper", items)
+      if pick then
+        ui.setTheme(nil, ui.wallpapers[pick].id)
+        settings.set("wallpaper", ui.wallpapers[pick].id)
+      end
+    elseif choice == 3 then
+      ui.clear(ctxCompany or "DeskCraft", "Preview - press any key or tap", false)
+      ui.drawWallpaper()
+      ui.waitKey("Preview - press any key or tap")
+    end
+  end
+end
+
+return function(ctx)
+  ctxCompany = ctx.cfg.company
+  while true do
+    local items = {
+      { id = "password", label = "Change my password" },
+      { id = "about",    label = "About this desk" },
+    }
     if ctx.admin then
-      items[#items + 1] = "Desk name"
-      items[#items + 1] = "Staff accounts"
-      items[#items + 1] = "Updates"
+      items[#items + 1] = { id = "look",    label = "Look & feel" }
+      items[#items + 1] = { id = "desk",    label = "Desk name" }
+      items[#items + 1] = { id = "staff",   label = "Staff accounts" }
+      items[#items + 1] = { id = "updates", label = "Updates" }
     end
     local choice = ui.menu("Settings", items)
     if not choice then return end
-    if choice == 1 then changePassword(ctx)
-    elseif choice == 2 then about(ctx)
-    elseif choice == 3 then renameDesk(ctx)
-    elseif choice == 4 then staff(ctx)
-    elseif choice == 5 then updates(ctx)
+    local id = items[choice].id
+    if id == "password" then changePassword(ctx)
+    elseif id == "about" then about(ctx)
+    elseif id == "look" then lookAndFeel()
+    elseif id == "desk" then renameDesk(ctx)
+    elseif id == "staff" then staff(ctx)
+    elseif id == "updates" then updates(ctx)
     end
   end
 end

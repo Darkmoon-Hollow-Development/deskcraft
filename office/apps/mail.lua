@@ -16,7 +16,7 @@ local function compose(ctx, to, subject)
   local lines = {}
   while true do
     term.setTextColor(ui.theme.muted); term.write("> "); term.setTextColor(ui.theme.fg)
-    local line = read()
+    local line = ui.read()
     if line == "." then break end
     lines[#lines + 1] = line
   end
